@@ -3,14 +3,12 @@ allowBuilds:
   core-js-pure: true
   esbuild: true
   workerd: true
-# hono 4.13.23 carries GHSA-656w-x92q-369m, GHSA-586x-c76g-h528 and
-# GHSA-mhwf-w6q6-q58w and is newer than pnpm's minimum release age. Drop this
-# entry once that age passes.
-minimumReleaseAgeExclude:
-  - hono@4.13.23
 # markdownlint-cli2 pins vulnerable versions of these. Drop each override once
 # its upstream range clears the advisory.
 overrides:
   markdownlint-cli2>smol-toml: ^1.9.0
   markdown-it@<15.0.3: ^15.0.3
   katex@<0.18.2: ^0.18.2
+# miniflare (via wrangler and the vitest workers plugin) pins ws 8.21.0, which
+# carries GHSA-37g9-w4hg-h9qr. Drop this once miniflare's pin reaches 8.23.0.
+  miniflare>ws: ^8.23.0
