@@ -43,6 +43,17 @@ describe("worker", () => {
 		expect(metadata.resource).toBe(`${ORIGIN}/mcp`);
 	});
 
+	it.each([
+		["without a client_id", ""],
+		[
+			"for an unknown client",
+			"?response_type=code&client_id=nope&redirect_uri=https://example.com/cb",
+		],
+	])("rejects an authorization request %s with 400", async (_, query) => {
+		const response = await SELF.fetch(`${ORIGIN}/authorize${query}`, { redirect: "manual" });
+		expect(response.status).toBe(400);
+	});
+
 	it("asks a registered client for approval with a CSRF cookie", async () => {
 		const registered = await SELF.fetch(`${ORIGIN}/register`, {
 			method: "POST",

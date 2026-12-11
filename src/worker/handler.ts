@@ -1,4 +1,8 @@
-import type { AuthRequest, OAuthHelpers } from "@cloudflare/workers-oauth-provider";
+import {
+	AuthorizationError,
+	type AuthRequest,
+	type OAuthHelpers,
+} from "@cloudflare/workers-oauth-provider";
 import { Hono } from "hono";
 import { API_BASE } from "../client.js";
 import { ICON_PNG, ICON_SVG } from "../icon.js";
@@ -103,11 +107,20 @@ for (const path of ["/icon.png", "/favicon.ico"]) {
 }
 
 app.get("/authorize", async (c) => {
-	const oauthReqInfo = await c.env.OAUTH_PROVIDER.parseAuthRequest(c.req.raw);
-	const { clientId } = oauthReqInfo;
-	if (!clientId) {
-		return c.text("Invalid request", 400);
+	let oauthReqInfo: AuthRequest;
+	try {
+		oauthReqInfo = await c.env.OAUTH_PROVIDER.parseAuthRequest(c.req.raw);
+	} catch (error) {
+		// A malformed request or unknown client is the caller's mistake, not a 500.
+		// The library sets redirectTo only once it has validated the redirect URI.
+		if (error instanceof AuthorizationError) {
+			return error.redirectTo
+				? c.redirect(error.redirectTo, 302)
+				: c.text(error.description || "Invalid request", 400);
+		}
+		throw error;
 	}
+	const { clientId } = oauthReqInfo;
 
 	// Skip the approval dialog for clients the user already approved.
 	if (await isClientApproved(c.req.raw, clientId, c.env.COOKIE_ENCRYPTION_KEY)) {

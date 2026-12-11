@@ -262,12 +262,14 @@ export function loginWithBrowser(
 			const code = reqUrl.searchParams.get("code");
 			const state = reqUrl.searchParams.get("state");
 
-			if (error) {
+			// Any local process or web page can hit this port. A request without
+			// this login's state didn't come from SoundCloud, so it must not end the
+			// login; keep waiting for the real redirect until the timeout.
+			if (state !== pkce.state) {
+				send(400, "Invalid state");
+			} else if (error) {
 				send(400, "SoundCloud login failed");
 				finish(() => reject(new OAuthError("SoundCloud login failed. Try connecting again.")));
-			} else if (state !== pkce.state) {
-				send(400, "Invalid state");
-				finish(() => reject(new OAuthError("OAuth state mismatch (possible CSRF).")));
 			} else if (!code) {
 				send(400, "Missing authorization code");
 				finish(() => reject(new OAuthError("No authorization code in callback.")));
