@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- A request to the local login callback without this login's `state` no longer
+  ends the login. The page answers "Invalid state" and the login keeps waiting
+  for SoundCloud's redirect until it times out.
+- The hosted server answers a malformed `/authorize` request or an unknown
+  client with 400 (or the OAuth error redirect, once the client's redirect URI
+  is validated) instead of 500.
+- Uses MCP SDK 2.5.0.
+
 ## 2026-11-27 — 1.2.0
 
 - Published to npm as `@jamiew/soundcloud-mcp` (`npx -y @jamiew/soundcloud-mcp`)
