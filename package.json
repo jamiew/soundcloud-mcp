@@ -1,6 +1,6 @@
 {
 	"name": "@jamiew/soundcloud-mcp",
-	"version": "1.2.0",
+	"version": "1.2.1",
 	"description": "Unofficial SoundCloud MCP server for stdio and Cloudflare Workers",
 	"mcpName": "io.github.jamiew/soundcloud-mcp",
 	"type": "module",

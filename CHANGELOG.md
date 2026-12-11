@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2026-12-11 — 1.2.1
 
 - A request to the local login callback without this login's `state` no longer
   ends the login. The page answers "Invalid state" and the login keeps waiting
