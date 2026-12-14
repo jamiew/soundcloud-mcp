@@ -86,7 +86,9 @@ if (orphans.length) {
 	for (const o of orphans) console.log(`  ${o}`);
 }
 
-const shown = since ? releases.filter((r) => r.published_at.slice(0, 10) > since) : releases.slice(0, 8);
+const shown = since
+	? releases.filter((r) => r.published_at.slice(0, 10) > since)
+	: releases.slice(0, 8);
 console.log(`\nRELEASES${since ? ` since ${since}` : " (latest 8)"}`);
 for (const r of shown) {
 	const title = (r.body || "")
