@@ -1,7 +1,7 @@
 // Diffs the live SoundCloud OpenAPI spec against the endpoints this repo calls,
 // and lists API releases we may not have accounted for yet.
 //
-// Usage: node .claude/skills/soundcloud-api-sync/audit.mjs [--since YYYY-MM-DD]
+// Usage: node scripts/audit.mjs [--since YYYY-MM-DD]
 
 import { readFileSync } from "node:fs";
 import { argv } from "node:process";

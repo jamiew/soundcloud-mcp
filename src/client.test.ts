@@ -60,6 +60,7 @@ describe("toUrn", () => {
 
 	it("passes existing URNs through untouched", () => {
 		expect(toUrn("tracks", "soundcloud:tracks:99")).toBe("soundcloud:tracks:99");
+		expect(toUrn("tracks", "  soundcloud:tracks:2303720966 ")).toBe("soundcloud:tracks:2303720966");
 	});
 
 	it("rejects ids that would point a request at another endpoint", () => {
