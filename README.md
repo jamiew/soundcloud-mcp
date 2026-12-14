@@ -222,15 +222,11 @@ Shared API and MCP code lives in `src/{client,tools,types,server,icon}.ts`.
 - `pnpm exec wrangler deploy --dry-run`: bundle the worker without deploying.
   No test verifies a deployment.
 
-See [CLAUDE.md](CLAUDE.md) for safety and verification rules and
-[GitHub issues](https://github.com/jamiew/soundcloud-mcp/issues) for open work.
-Use the `soundcloud-api-sync` skill before adding endpoints or checking upstream
-changes. [Issue #2](https://github.com/jamiew/soundcloud-mcp/issues/2) records the
-November 18, 2026 audit and deferred API coverage.
-The standalone audit is:
+Compare the client with SoundCloud's current endpoints and releases.
+See [issue #2](https://github.com/jamiew/soundcloud-mcp/issues/2) for gaps.
 
 ```bash
-node .claude/skills/soundcloud-api-sync/audit.mjs --since 2026-10-28
+node scripts/audit.mjs --since 2026-10-28
 ```
 
 The [official spec](https://github.com/soundcloud/api) is authoritative. Track
