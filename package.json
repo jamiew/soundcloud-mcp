@@ -51,21 +51,21 @@
 		"node": "^22.18.0 || >=24.11.0"
 	},
 	"dependencies": {
-		"@modelcontextprotocol/server": "2.5.0",
+		"@modelcontextprotocol/server": "2.6.0",
 		"zod": "^4.6.7"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "^2.6.11",
-		"@cloudflare/vitest-plugin": "^1.12.1",
-		"@cloudflare/workers-oauth-provider": "^1.4.2",
-		"@cloudflare/workers-types": "^5.20261216.1",
-		"@modelcontextprotocol/client": "2.5.0",
-		"@types/node": "^22.20.7",
-		"agents": "^0.35.1",
-		"hono": "^4.13.27",
-		"markdownlint-cli2": "^0.24.2",
-		"typescript": "^7.0.2",
+		"@biomejs/biome": "^2.6.12",
+		"@cloudflare/vitest-plugin": "^1.13.2",
+		"@cloudflare/workers-oauth-provider": "^1.5.0",
+		"@cloudflare/workers-types": "^5.20261217.1",
+		"@modelcontextprotocol/client": "2.6.0",
+		"@types/node": "^22.20.8",
+		"agents": "^0.38.1",
+		"hono": "^5.0.5",
+		"markdownlint-cli2": "^0.25.0",
+		"typescript": "^7.1.2",
 		"vitest": "^5.1.2",
-		"wrangler": "^4.175.0"
+		"wrangler": "^4.177.0"
 	}
 }
