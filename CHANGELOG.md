@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-25 — 1.2.2
+
+- Uses MCP SDK 2.6.0, with bugfixes and improvements to the local server.
+
 ## 2026-12-11 — 1.2.1
 
 - A request to the local login callback without this login's `state` no longer
