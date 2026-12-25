@@ -3,16 +3,7 @@ allowBuilds:
   core-js-pure: true
   esbuild: true
   workerd: true
-# markdownlint-cli2 pins vulnerable versions of these. Drop each override once
-# its upstream range clears the advisory.
+# markdownlint-cli2 (dev only) resolves a katex with GHSA-238p-pmpm-9mq7. Drop this
+# once its upstream range reaches 0.18.2.
 overrides:
-  markdownlint-cli2>smol-toml: ^1.9.0
-  markdown-it@<15.0.3: ^15.0.3
-  katex@<0.18.2: ^0.18.2
-# miniflare (via wrangler and the vitest workers plugin) pins ws 8.21.0, which
-# carries GHSA-37g9-w4hg-h9qr. Drop this once miniflare's pin reaches 8.23.0.
-  miniflare>ws: ^8.23.0
-# GHSA-p4f5-76q4-ffq7 (critical): vite 8.3.0-8.3.6 dev server allows remote code
-# execution when network-exposed. vite is an auto-installed peer of vitest and
-# agents, which `pnpm update` won't move. Drop once the resolved peer clears 8.3.7.
-  vite@>=8.3.0 <8.3.7: ~8.3.8
+  "katex@<0.18.2": "^0.18.2"
